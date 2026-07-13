@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalentMatch Lite Static Demo</title>
+  <style>
+    body { margin: 0; font-family: Inter, Arial, sans-serif; background: #f5f7fb; color: #172033; }
+    main { width: min(1100px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0; }
+    .hero, .panel { background: white; border: 1px solid #e3e8f2; border-radius: 22px; box-shadow: 0 20px 55px rgba(39,54,82,.08); padding: 28px; margin-bottom: 20px; }
+    h1 { font-size: clamp(36px, 7vw, 66px); line-height: .95; margin: 0 0 12px; }
+    h2 { margin: 0 0 12px; }
+    p { color: #667085; line-height: 1.6; }
+    .eyebrow { color:#5f6df2; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; font-size: 12px; }
+    .layout { display: grid; grid-template-columns: 360px 1fr; gap: 20px; }
+    label { display: grid; gap: 8px; margin-bottom: 14px; font-weight: 700; }
+    input, select { padding: 13px 14px; border-radius: 14px; border: 1px solid #d8deea; font: inherit; }
+    button { padding: 13px 16px; border: 0; border-radius: 14px; font-weight: 800; background: #172033; color: white; cursor: pointer; }
+    .candidate { border: 1px solid #e3e8f2; border-radius: 18px; padding: 18px; margin-top: 14px; background: #fbfcff; }
+    .top { display:flex; justify-content:space-between; gap:12px; }
+    .score { background:#eef2ff; color:#263c69; border-radius:999px; padding:8px 12px; font-weight:800; white-space:nowrap; }
+    .skills { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .skills span { background:#172033; color:white; border-radius:999px; padding:6px 10px; font-size:12px; font-weight:700; }
+    .reason { background:white; border:1px solid #e3e8f2; border-radius:14px; padding:10px; margin-top:12px; color:#344054; }
+    @media (max-width: 850px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="eyebrow">TalentMatch Lite</div>
+    <h1>Explainable candidate matching for recruiters</h1>
+    <p>A static preview of the full React + Node.js project. The real project includes a REST API, components, and shortlist updates.</p>
+  </section>
+  <section class="layout">
+    <form class="panel" id="jobForm">
+      <div class="eyebrow">Recruiter request</div>
+      <h2>Find best-fit talent</h2>
+      <label>Job title <input value="Junior Full Stack Developer" /></label>
+      <label>Required skills <input id="skills" value="React, Node.js, REST API, Git" /></label>
+      <label>Level <select><option>Junior</option><option>Mid</option></select></label>
+      <button type="submit">Generate shortlist</button>
+    </form>
+    <section class="panel">
+      <div class="eyebrow">Top 5 shortlist</div>
+      <h2>Recommended matches</h2>
+      <div id="results"></div>
+    </section>
+  </section>
+</main>
+<script>
+const candidates = [
+  { name: 'Maya Benali', role: 'Junior Full Stack Developer', score: 100, skills: ['JavaScript','React','Node.js','REST API','Git'], note: 'Strong full-stack basics and good English communication.' },
+  { name: 'Daniel Mensah', role: 'Junior MERN Developer', score: 100, skills: ['MongoDB','Express','React','Node.js','REST API','Git'], note: 'Good MERN stack project portfolio and clean GitHub.' },
+  { name: 'Youssef Amrani', role: 'Frontend Developer', score: 85, skills: ['JavaScript','React','CSS','Git','REST API'], note: 'Strong UI basics, needs more backend practice.' }
+];
+function render() {
+  document.querySelector('#results').innerHTML = candidates.map(c => `
+    <article class="candidate">
+      <div class="top"><div><strong>${c.name}</strong><p>${c.role}</p></div><span class="score">${c.score}% match</span></div>
+      <div class="skills">${c.skills.map(s => `<span>${s}</span>`).join('')}</div>
+      <div class="reason">✓ ${c.note}</div>
+    </article>
+  `).join('');
+}
+document.querySelector('#jobForm').addEventListener('submit', e => { e.preventDefault(); render(); });
+render();
+</script>
+</body>
+</html>

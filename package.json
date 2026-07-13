@@ -1,0 +1,15 @@
+{
+  "name": "pro5-talentmatch-lite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Junior full-stack recruitment matching dashboard inspired by Pro5.ai workflows.",
+  "scripts": {
+    "start": "cd server && npm start",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "install:all": "npm install --prefix server && npm install --prefix client"
+  },
+  "keywords": ["react", "node", "express", "rest-api", "recruitment", "matching", "junior-full-stack"],
+  "author": "Achraf Karzit",
+  "license": "MIT"
+}
